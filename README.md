@@ -38,11 +38,11 @@ Cuando Claude termine, dile:
 Abre el archivo .env para que yo ponga mis API keys
 ```
 
-Necesitas poner al menos tu key de **OpenAI** (las demas son opcionales):
+Necesitas poner al menos tu key de **Anthropic (Claude)** (las demas son opcionales):
 
 | Servicio | Para que sirve | Donde obtenerla |
 |----------|---------------|-----------------|
-| **OpenAI** (obligatoria) | Genera los textos y descripciones | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) |
+| **Anthropic (Claude)** (obligatoria) | Genera los textos y descripciones | [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys) |
 | ImgBB | Sube fotos para el video | [api.imgbb.com](https://api.imgbb.com/) |
 | ElevenLabs | Voz del locutor en el video | [elevenlabs.io](https://elevenlabs.io/) |
 | Suno | Musica original para el video | [suno.com](https://suno.com/) |
@@ -50,12 +50,12 @@ Necesitas poner al menos tu key de **OpenAI** (las demas son opcionales):
 
 > Sin las keys opcionales, el PDF, post, historia, carrusel y email funcionan perfecto. Solo el video y la publicacion a Instagram necesitan las extras.
 
-#### Como obtener tu key de OpenAI
+#### Como obtener tu key de Anthropic (Claude)
 
-1. Ve a [platform.openai.com](https://platform.openai.com/) y crea una cuenta
-2. En el menu, ve a **API Keys**
-3. Clic en **"Create new secret key"**
-4. Copia la key (empieza con `sk-proj-...`)
+1. Ve a [console.anthropic.com](https://console.anthropic.com/) y crea una cuenta
+2. En el menu, ve a **Settings > API Keys**
+3. Clic en **"Create Key"**
+4. Copia la key (empieza con `sk-ant-...`)
 5. Pegala en tu archivo `.env`
 6. Agrega credito en **Billing** (minimo $5 USD)
 
@@ -106,7 +106,7 @@ Y abre **http://localhost:8000** en tu navegador.
 
 ## Problemas comunes
 
-**"Error al generar textos"** — Tu key de OpenAI no es valida o no tiene credito.
+**"Error al generar textos"** — Tu key de Anthropic (Claude) no es valida o no tiene credito.
 
 **"No se genera el video"** — Falta la key de ImgBB o Node.js no esta instalado.
 

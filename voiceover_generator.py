@@ -7,7 +7,7 @@ import json
 import requests
 from pathlib import Path
 
-from config import OPENAI_API_KEY, ELEVENLABS_API_KEY
+from config import ANTHROPIC_API_KEY, ELEVENLABS_API_KEY
 
 # Pre-selected ElevenLabs voices
 VOICES = {
@@ -28,10 +28,10 @@ ELEVENLABS_TTS_TIMESTAMPS_URL = "https://api.elevenlabs.io/v1/text-to-speech/{vo
 def generate_voiceover_script(property_data: dict, video_type: str = "reel",
                               tone: str = "profesional", context: str = "",
                               lang: str = "es") -> str:
-    """Generate a voiceover script using OpenAI based on property data and video type."""
-    from openai import OpenAI
+    """Generate a voiceover script using Claude based on property data and video type."""
+    from anthropic import Anthropic
 
-    client = OpenAI(api_key=OPENAI_API_KEY)
+    client = Anthropic(api_key=ANTHROPIC_API_KEY)
 
     from config import COUNTRIES, format_price
     country_key = property_data.get("pais", "mexico")
@@ -164,17 +164,17 @@ REGLAS:
         extra = f"\n\nADDITIONAL CONTEXT FROM AGENT:\n{context}" if lang == "en" else f"\n\nCONTEXTO ADICIONAL DEL AGENTE:\n{context}"
         user_msg += extra
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.messages.create(
+        model="claude-sonnet-5",
         temperature=0.7,
         max_tokens=500,
+        system=system_prompt,
         messages=[
-            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_msg},
         ],
     )
 
-    return response.choices[0].message.content.strip()
+    return response.content[0].text.strip()
 
 
 def generate_voiceover_script_scenes(property_data: dict, video_type: str = "tour",
@@ -188,9 +188,9 @@ def generate_voiceover_script_scenes(property_data: dict, video_type: str = "tou
     Returns a list of dicts:
         [{"id": "exterior", "label": "Fachada", "emoji": "🏠", "text": "..."}, ...]
     """
-    from openai import OpenAI
+    from anthropic import Anthropic
 
-    client = OpenAI(api_key=OPENAI_API_KEY)
+    client = Anthropic(api_key=ANTHROPIC_API_KEY)
 
     from config import COUNTRIES, format_price
     country_key = property_data.get("pais", "mexico")
@@ -314,18 +314,17 @@ REGLAS:
         extra = f"\n\nADDITIONAL CONTEXT:\n{context}" if lang == "en" else f"\n\nCONTEXTO ADICIONAL:\n{context}"
         user_msg += extra
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.messages.create(
+        model="claude-sonnet-5",
         temperature=0.7,
         max_tokens=1500,
-        response_format={"type": "json_object"},
+        system=system_prompt,
         messages=[
-            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_msg},
         ],
     )
 
-    raw = response.choices[0].message.content.strip()
+    raw = response.content[0].text.strip()
 
     try:
         parsed = json.loads(raw)
