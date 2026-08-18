@@ -401,7 +401,7 @@ async def generar_listado(
             "property_types": PROPERTY_TYPES,
             "operations": OPERATIONS,
             "amenities": AMENITIES,
-            "error": f"Error al generar textos: {str(e)}. Verifica tu OPENAI_API_KEY.",
+            "error": f"Error al generar textos: {str(e)}. Verifica tu ANTHROPIC_API_KEY.",
         })
 
     # Upload photos to Supabase Storage

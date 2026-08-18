@@ -1,11 +1,11 @@
 import json
-from openai import OpenAI
-from config import OPENAI_API_KEY, COUNTRIES, format_price
+from anthropic import Anthropic
+from config import ANTHROPIC_API_KEY, COUNTRIES, format_price
 
 
 def generate_listing_copy(property_data: dict) -> dict:
-    """Generate real estate listing copy using OpenAI API."""
-    client = OpenAI(api_key=OPENAI_API_KEY)
+    """Generate real estate listing copy using the Claude API."""
+    client = Anthropic(api_key=ANTHROPIC_API_KEY)
 
     country_key = property_data.get("pais", "mexico")
     country = COUNTRIES.get(country_key, COUNTRIES["mexico"])
@@ -102,18 +102,17 @@ Responde ÚNICAMENTE con un JSON válido (sin markdown, sin backticks) con estas
 - Agente: {property_data.get('agente_nombre', '')}
 - Teléfono: {property_data.get('agente_telefono', '')}"""
 
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.messages.create(
+        model="claude-sonnet-5",
         temperature=0.7,
         max_tokens=2500,
-        response_format={"type": "json_object"},
+        system=system_prompt,
         messages=[
-            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_message},
         ],
     )
 
-    raw = response.choices[0].message.content.strip()
+    raw = response.content[0].text.strip()
 
     # Try to parse as JSON
     try:
